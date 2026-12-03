@@ -1,0 +1,58 @@
+{
+  "_readme": "Reference config for the two webhook tools. Add them in the ElevenLabs dashboard (Agent > Tools > Add tool > Webhook). Field names in the UI may differ slightly from these keys.",
+  "ask_calvin": {
+    "type": "webhook",
+    "description": "Ask the account holder a question by text message when the representative needs information you don't have, or a decision outside your instructions. Waits up to ~20 seconds for a reply.",
+    "method": "POST",
+    "url": "{PUBLIC_BASE_URL}/tools/ask_calvin",
+    "headers": {
+      "X-Callbot-Secret": "{TOOL_SECRET}"
+    },
+    "response_timeout_secs": 30,
+    "body_params": {
+      "question": {
+        "type": "string",
+        "source": "LLM",
+        "description": "Short, specific question. Quote what the rep asked."
+      },
+      "conversation_id": {
+        "type": "string",
+        "source": "dynamic_variable",
+        "value": "system__conversation_id"
+      },
+      "call_id": {
+        "type": "string",
+        "source": "dynamic_variable",
+        "value": "call_id"
+      }
+    }
+  },
+  "check_calvin_reply": {
+    "type": "webhook",
+    "description": "Check again whether the account holder has replied to your last question. Use after ask_calvin returns no_reply_yet.",
+    "method": "POST",
+    "url": "{PUBLIC_BASE_URL}/tools/check_calvin_reply",
+    "headers": {
+      "X-Callbot-Secret": "{TOOL_SECRET}"
+    },
+    "response_timeout_secs": 30,
+    "body_params": {
+      "conversation_id": {
+        "type": "string",
+        "source": "dynamic_variable",
+        "value": "system__conversation_id"
+      },
+      "call_id": {
+        "type": "string",
+        "source": "dynamic_variable",
+        "value": "call_id"
+      }
+    }
+  },
+  "system_tools_to_enable": [
+    "play_keypad_touch_tone",
+    "transfer_to_number (configure your cell, MY_PHONE, as the only allowed number)",
+    "end_call",
+    "voicemail_detection"
+  ]
+}
